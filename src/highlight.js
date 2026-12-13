@@ -377,17 +377,18 @@ export default function(defaultAstGenerator, defaultStyle) {
           style: Object.assign({}, customStyle)
         });
 
-    if (wrapLongLines) {
-      codeTagProps.style = { whiteSpace: 'pre-wrap', ...codeTagProps.style };
-    } else {
-      codeTagProps.style = { whiteSpace: 'pre', ...codeTagProps.style };
-    }
+    const codeTagStyle = {
+      whiteSpace: wrapLongLines ? 'pre-wrap' : 'pre',
+      ...codeTagProps.style
+    };
 
     if (!astGenerator) {
       return (
         <PreTag {...preProps}>
           {allLineNumbers}
-          <CodeTag {...codeTagProps}>{code}</CodeTag>
+          <CodeTag {...codeTagProps} style={codeTagStyle}>
+            {code}
+          </CodeTag>
         </PreTag>
       );
     }
@@ -429,7 +430,7 @@ export default function(defaultAstGenerator, defaultStyle) {
 
     return (
       <PreTag {...preProps}>
-        <CodeTag {...codeTagProps}>
+        <CodeTag {...codeTagProps} style={codeTagStyle}>
           {!showInlineLineNumbers && allLineNumbers}
           {renderer({ rows, stylesheet: style, useInlineStyles })}
         </CodeTag>

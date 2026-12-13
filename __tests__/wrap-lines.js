@@ -116,3 +116,34 @@ test('Prism SyntaxHighlighter renders JSX code correctly with wrapLines', () => 
   );
   expect(tree).toMatchSnapshot();
 });
+
+test('reusing codeTagProps respects changes to wrapLongLines', () => {
+  const codeTagProps = { style: { color: 'blue' } };
+  const renderCode = wrapLongLines => (
+    <SyntaxHighlighter
+      codeTagProps={codeTagProps}
+      wrapLongLines={wrapLongLines}
+    >
+      {code}
+    </SyntaxHighlighter>
+  );
+  const tree = renderer.create(renderCode(false));
+  expect(tree.toJSON().children[0].props.style.whiteSpace).toBe('pre');
+
+  tree.update(renderCode(true));
+  expect(tree.toJSON().children[0].props.style).toEqual({
+    color: 'blue',
+    whiteSpace: 'pre-wrap'
+  });
+  expect(codeTagProps).toEqual({ style: { color: 'blue' } });
+});
+
+test('explicit whiteSpace on frozen codeTagProps overrides wrapLongLines', () => {
+  const codeTagProps = Object.freeze({ style: { whiteSpace: 'normal' } });
+  const tree = renderer.create(
+    <SyntaxHighlighter codeTagProps={codeTagProps} wrapLongLines>
+      {code}
+    </SyntaxHighlighter>
+  );
+  expect(tree.toJSON().children[0].props.style.whiteSpace).toBe('normal');
+});
