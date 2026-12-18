@@ -24,6 +24,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -85,6 +86,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -148,6 +150,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -213,6 +216,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -335,6 +339,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -352,6 +357,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -401,6 +407,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -418,6 +425,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -483,6 +491,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -532,6 +541,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -549,6 +559,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -589,6 +600,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -650,6 +662,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -713,6 +726,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -778,6 +792,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -900,6 +915,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -917,6 +933,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -966,6 +983,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -983,6 +1001,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1048,6 +1067,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1097,6 +1117,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1114,6 +1135,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as function for inline line nu
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1154,6 +1176,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1215,6 +1238,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1278,6 +1302,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1343,6 +1368,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1465,6 +1491,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1482,6 +1509,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1531,6 +1559,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1548,6 +1577,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1613,6 +1643,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1662,6 +1693,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -1679,6 +1711,7 @@ exports[`SyntaxHighlighter allows lineNumberStyle as object 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "color": "red",
           "display": "inline-block",
           "minWidth": "2.25em",
@@ -2519,6 +2552,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2579,6 +2613,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2641,6 +2676,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2705,6 +2741,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2826,6 +2863,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2842,6 +2880,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2890,6 +2929,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2906,6 +2946,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -2970,6 +3011,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3018,6 +3060,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3034,6 +3077,7 @@ exports[`SyntaxHighlighter component renders correctly 1`] = `
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3073,6 +3117,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3133,6 +3178,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3195,6 +3241,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3259,6 +3306,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3380,6 +3428,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3396,6 +3445,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3444,6 +3494,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3460,6 +3511,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3524,6 +3576,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3572,6 +3625,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
@@ -3588,6 +3642,7 @@ exports[`SyntaxHighlighter component renders line numbers if showLineNumbers ===
       className="comment linenumber react-syntax-highlighter-line-number"
       style={
         Object {
+          "WebkitUserSelect": "none",
           "display": "inline-block",
           "minWidth": "2.25em",
           "paddingRight": "1em",
