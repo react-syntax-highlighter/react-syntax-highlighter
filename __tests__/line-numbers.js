@@ -99,3 +99,30 @@ test('SyntaxHighlighter allows lineNumberStyle as function for inline line numbe
     .toJSON();
   expect(tree).toMatchSnapshot();
 });
+
+test('SyntaxHighlighter makes inline line numbers unselectable in every browser', () => {
+  const tree = renderer
+    .create(
+      <SyntaxHighlighter language="javascript" showLineNumbers wrapLines>
+        {code}
+      </SyntaxHighlighter>
+    )
+    .toJSON();
+  const lineNumbers = [];
+  const collect = node => {
+    if (!node || typeof node === 'string') return;
+    if (((node.props && node.props.className) || '').includes('linenumber')) {
+      lineNumbers.push(node);
+    }
+    (node.children || []).forEach(collect);
+  };
+  collect(tree);
+
+  expect(lineNumbers.length).toBeGreaterThan(0);
+  lineNumbers.forEach(lineNumber => {
+    expect(lineNumber.props.style).toMatchObject({
+      userSelect: 'none',
+      WebkitUserSelect: 'none'
+    });
+  });
+});

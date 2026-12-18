@@ -77,7 +77,9 @@ function assembleLineNumberStyles(
     minWidth: getEmWidthOfNumber(largestLineNumber),
     paddingRight: '1em',
     textAlign: 'right',
-    userSelect: 'none'
+    userSelect: 'none',
+    // Safari ignores the unprefixed property, so without this it copies line numbers
+    WebkitUserSelect: 'none'
   };
   // prep custom styling
   const customLineNumberStyle =
