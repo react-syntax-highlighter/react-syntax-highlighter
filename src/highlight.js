@@ -2,11 +2,6 @@ import React from 'react';
 import createElement from './create-element';
 import checkForListedLanguage from './checkForListedLanguage';
 
-const newLineRegex = /\n/g;
-function getNewLines(str) {
-  return str.match(newLineRegex);
-}
-
 function getAllLineNumbers({ lines, startingLineNumber, style }) {
   return lines.map((_, i) => {
     const number = i + startingLineNumber;
@@ -168,9 +163,9 @@ function processLines(
   wrapLongLines
 ) {
   const tree = flattenCodeTree(codeTree.value);
-  const newTree = [];
-  let lastLineBreakIndex = -1;
-  let index = 0;
+  const rows = [];
+  let lineIndex = 0;
+  let currentLine = [];
 
   function createWrappedLine(children, lineNumber, className = []) {
     return createLineElement({
@@ -187,97 +182,59 @@ function processLines(
     });
   }
 
-  function createUnwrappedLine(children, lineNumber) {
-    if (showLineNumbers && lineNumber && showInlineLineNumbers) {
+  function appendLine(children, className = []) {
+    const lineNumber = showLineNumbers && lineIndex + startingLineNumber;
+    lineIndex++;
+    if (wrapLines || className.length > 0) {
+      rows.push(createWrappedLine(children, lineNumber, className));
+      return;
+    }
+
+    if (lineNumber && showInlineLineNumbers) {
       const inlineLineNumberStyle = assembleLineNumberStyles(
         lineNumberStyle,
         lineNumber,
         largestLineNumber
       );
-      children.unshift(getInlineLineNumber(lineNumber, inlineLineNumberStyle));
+      rows.push(getInlineLineNumber(lineNumber, inlineLineNumberStyle));
     }
-    return children;
+    children.forEach(child => rows.push(child));
   }
 
-  function createLine(children, lineNumber, className = []) {
-    return wrapLines || className.length > 0
-      ? createWrappedLine(children, lineNumber, className)
-      : createUnwrappedLine(children, lineNumber);
-  }
-
-  while (index < tree.length) {
+  for (let index = 0; index < tree.length; index++) {
     const node = tree[index];
     const value = node.children[0].value;
-    const newLines = getNewLines(value);
-
-    if (newLines) {
-      const splitValue = value.split('\n');
-      splitValue.forEach((text, i) => {
-        const lineNumber =
-          showLineNumbers && newTree.length + startingLineNumber;
-        const newChild = { type: 'text', value: `${text}\n` };
-
-        // if it's the first line
-        if (i === 0) {
-          const children = tree.slice(lastLineBreakIndex + 1, index).concat(
-            createLineElement({
-              children: [newChild],
-              className: node.properties.className
-            })
-          );
-
-          const line = createLine(children, lineNumber);
-          newTree.push(line);
-
-          // if it's the last line
-        } else if (i === splitValue.length - 1) {
-          const stringChild =
-            tree[index + 1] &&
-            tree[index + 1].children &&
-            tree[index + 1].children[0];
-          const lastLineInPreviousSpan = { type: 'text', value: `${text}` };
-          if (stringChild) {
-            const newElem = createLineElement({
-              children: [lastLineInPreviousSpan],
-              className: node.properties.className
-            });
-            tree.splice(index + 1, 0, newElem);
-          } else {
-            const children = [lastLineInPreviousSpan];
-            const line = createLine(
-              children,
-              lineNumber,
-              node.properties.className
-            );
-            newTree.push(line);
-          }
-
-          // if it's neither the first nor the last line
-        } else {
-          const children = [newChild];
-          const line = createLine(
-            children,
-            lineNumber,
-            node.properties.className
-          );
-          newTree.push(line);
-        }
-      });
-      lastLineBreakIndex = index;
+    if (!value.includes('\n')) {
+      currentLine.push(node);
+      continue;
     }
-    index++;
-  }
 
-  if (lastLineBreakIndex !== tree.length - 1) {
-    const children = tree.slice(lastLineBreakIndex + 1, tree.length);
-    if (children && children.length) {
-      const lineNumber = showLineNumbers && newTree.length + startingLineNumber;
-      const line = createLine(children, lineNumber);
-      newTree.push(line);
+    const { className } = node.properties;
+    const parts = value.split('\n');
+    currentLine.push(
+      createLineElement({
+        children: [{ type: 'text', value: `${parts[0]}\n` }],
+        className
+      })
+    );
+    appendLine(currentLine);
+    currentLine = [];
+
+    for (let i = 1; i < parts.length - 1; i++) {
+      appendLine([{ type: 'text', value: `${parts[i]}\n` }], className);
+    }
+
+    // Carry the last fragment into the next line without shifting the remaining tokens.
+    const tail = { type: 'text', value: parts[parts.length - 1] };
+    if (index + 1 < tree.length) {
+      currentLine.push(createLineElement({ children: [tail], className }));
+    } else {
+      appendLine([tail], className);
     }
   }
 
-  return wrapLines ? newTree : [].concat(...newTree);
+  if (currentLine.length) appendLine(currentLine);
+  return rows;
 }
 
 function defaultRenderer({ rows, stylesheet, useInlineStyles }) {
