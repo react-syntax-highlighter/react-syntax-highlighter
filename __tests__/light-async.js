@@ -45,6 +45,16 @@ test('SyntaxHighlighter render as text if language doesnt exist', () => {
   expect(tree.toJSON()).toMatchSnapshot();
 });
 
+test('SyntaxHighlighter renders text for an inherited language loader name', async () => {
+  await SyntaxHighlighter.preload();
+
+  const tree = renderer.create(
+    <SyntaxHighlighter language="constructor">hello</SyntaxHighlighter>
+  );
+
+  expect(JSON.stringify(tree.toJSON())).toContain('hello');
+});
+
 test('When the code split is loaded - SyntaxHighlighter renders jsx highlighted text', async () => {
   await SyntaxHighlighter.preload();
 
