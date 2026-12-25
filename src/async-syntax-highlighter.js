@@ -10,6 +10,11 @@ export default options => {
     noAsyncLoadingLanguages
   } = options;
 
+  const hasLanguageLoader = language =>
+    languageLoaders &&
+    Object.prototype.hasOwnProperty.call(languageLoaders, language) &&
+    typeof languageLoaders[language] === 'function';
+
   class ReactAsyncHighlighter extends React.PureComponent {
     static astGenerator = null;
     static highlightInstance = highlight(null, {});
@@ -23,19 +28,17 @@ export default options => {
     }
 
     static async loadLanguage(language) {
-      const languageLoader = languageLoaders[language];
-
-      if (typeof languageLoader === 'function') {
-        return languageLoader(ReactAsyncHighlighter.registerLanguage);
-      } else {
+      if (!hasLanguageLoader(language)) {
         throw new Error(`Language ${language} not supported`);
       }
+
+      return languageLoaders[language](ReactAsyncHighlighter.registerLanguage);
     }
 
     static isSupportedLanguage(language) {
       return (
         ReactAsyncHighlighter.isRegistered(language) ||
-        typeof languageLoaders[language] === 'function'
+        hasLanguageLoader(language)
       );
     }
 

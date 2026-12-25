@@ -141,3 +141,17 @@ test('AsyncSyntaxHighlighter when language loaders are passed in, it should set 
 
   expect(SyntaxHighlighter.supportedLanguages).toEqual(['foo']);
 });
+
+test('AsyncSyntaxHighlighter ignores inherited language loader names', async () => {
+  const SyntaxHighlighter = AsyncSyntaxHighlighter({
+    registerLanguage: jest.fn(),
+    languageLoaders: { javascript: jest.fn() }
+  });
+
+  expect(SyntaxHighlighter.isSupportedLanguage('javascript')).toBe(true);
+  expect(SyntaxHighlighter.isSupportedLanguage('constructor')).toBe(false);
+  expect(SyntaxHighlighter.isSupportedLanguage('toString')).toBe(false);
+  await expect(SyntaxHighlighter.loadLanguage('constructor')).rejects.toThrow(
+    'Language constructor not supported'
+  );
+});
