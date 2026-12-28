@@ -53,7 +53,7 @@ I do realize that javascript styles are not for everyone, so you can optionally 
 - `children` - the code to highlight.
 - `customStyle` - prop that will be combined with the top level style on the pre tag, styles here will overwrite earlier styles.
 - `codeTagProps` - props that will be spread into the `<code>` tag that is the direct parent of the highlighted code elements. Useful for styling/assigning classNames.
-- `useInlineStyles` - if this prop is passed in as false, react syntax highlighter will not add style objects to elements, and will instead append classNames. You can then style the code block by using one of the CSS files provided by highlight.js.
+- `useInlineStyles` - if this prop is passed in as false, react syntax highlighter will use classNames instead of inline theme styles. Inline styles needed for layout (such as line wrapping) and styles supplied through props like `customStyle` and `codeTagProps` are still applied. You can then style the code block by using one of the CSS files provided by highlight.js.
 - `showLineNumbers` - if this is enabled line numbers will be shown next to the code block.
 - `showInlineLineNumbers` - if this is enabled in conjunction with `showLineNumbers`, line numbers will be rendered into each line, which allows line numbers to display properly when using renderers such as <a href="https://github.com/conorhastings/react-syntax-highlighter-virtualized-renderer">react-syntax-highlighter-virtualized-renderer</a>. (This prop will have no effect if `showLineNumbers` is `false`.)
 - `startingLineNumber` - if `showLineNumbers` is enabled the line numbering will start from here.
