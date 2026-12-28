@@ -123,7 +123,7 @@ function createLineElement({
     children.unshift(getInlineLineNumber(lineNumber, inlineLineNumberStyle));
   }
 
-  if (wrapLongLines & showLineNumbers) {
+  if (wrapLongLines && showLineNumbers) {
     properties.style = { display: 'flex', ...properties.style };
   }
 
@@ -165,15 +165,16 @@ function processLines(
   startingLineNumber,
   largestLineNumber,
   lineNumberStyle,
-  wrapLongLines
+  wrapLongLines,
+  useDefaultRenderer
 ) {
   const tree = flattenCodeTree(codeTree.value);
   const newTree = [];
   let lastLineBreakIndex = -1;
   let index = 0;
 
-  function createWrappedLine(children, lineNumber, className = []) {
-    return createLineElement({
+  function createWrappedLine(children, lineNumber, className = [], lineEnd) {
+    const row = createLineElement({
       children,
       lineNumber,
       lineNumberStyle,
@@ -185,6 +186,23 @@ function processLines(
       wrapLongLines,
       wrapLines
     });
+
+    if (
+      useDefaultRenderer &&
+      wrapLongLines &&
+      lineNumber &&
+      showInlineLineNumbers &&
+      row.properties.style?.display === 'flex'
+    ) {
+      // Flex items copy as separate blocks. Keep the tokens together and
+      // let the row provide the line break, except on empty lines.
+      const [number, ...tokens] = row.children;
+      if (lineEnd && (tokens.length > 1 || !/^\r?\n$/.test(lineEnd.value))) {
+        lineEnd.value = lineEnd.value.replace(/\r?\n$/, '');
+      }
+      row.children = [number, createLineElement({ children: tokens })];
+    }
+    return row;
   }
 
   function createUnwrappedLine(children, lineNumber) {
@@ -199,9 +217,9 @@ function processLines(
     return children;
   }
 
-  function createLine(children, lineNumber, className = []) {
+  function createLine(children, lineNumber, className = [], lineEnd) {
     return wrapLines || className.length > 0
-      ? createWrappedLine(children, lineNumber, className)
+      ? createWrappedLine(children, lineNumber, className, lineEnd)
       : createUnwrappedLine(children, lineNumber);
   }
 
@@ -226,7 +244,7 @@ function processLines(
             })
           );
 
-          const line = createLine(children, lineNumber);
+          const line = createLine(children, lineNumber, [], newChild);
           newTree.push(line);
 
           // if it's the last line
@@ -258,7 +276,8 @@ function processLines(
           const line = createLine(
             children,
             lineNumber,
-            node.properties.className
+            node.properties.className,
+            newChild
           );
           newTree.push(line);
         }
@@ -424,7 +443,8 @@ export default function(defaultAstGenerator, defaultStyle) {
       startingLineNumber,
       largestLineNumber,
       lineNumberStyle,
-      wrapLongLines
+      wrapLongLines,
+      renderer === defaultRenderer
     );
 
     return (

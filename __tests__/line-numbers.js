@@ -99,3 +99,44 @@ test('SyntaxHighlighter allows lineNumberStyle as function for inline line numbe
     .toJSON();
   expect(tree).toMatchSnapshot();
 });
+
+test('wrapped numbered lines use one flex item for code and one break per row', () => {
+  const tree = renderer
+    .create(
+      <SyntaxHighlighter language="javascript" showLineNumbers wrapLongLines>
+        {'const a = 1;\n\n  const b = 2;'}
+      </SyntaxHighlighter>
+    )
+    .toJSON();
+
+  function text(node) {
+    return typeof node === 'string'
+      ? node
+      : (node.children || []).map(text).join('');
+  }
+
+  const rows = tree.children[0].children;
+  expect(rows).toHaveLength(3);
+  rows.forEach(row => expect(row.children).toHaveLength(2));
+  expect(rows.map(row => text(row.children[1]))).toEqual([
+    'const a = 1;',
+    '\n',
+    '  const b = 2;'
+  ]);
+});
+
+test('custom renderers still receive the original wrapped line endings', () => {
+  const renderRows = jest.fn(() => null);
+  renderer.create(
+    <SyntaxHighlighter
+      language="text"
+      showLineNumbers
+      wrapLongLines
+      renderer={renderRows}
+    >
+      {'first\nsecond'}
+    </SyntaxHighlighter>
+  );
+  const { rows } = renderRows.mock.calls[0][0];
+  expect(rows[0].children[1].children[0].value).toBe('first\n');
+});
