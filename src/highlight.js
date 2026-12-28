@@ -328,14 +328,16 @@ export default function(defaultAstGenerator, defaultStyle) {
     children,
     style = defaultStyle,
     customStyle = {},
+    useInlineStyles = true,
     codeTagProps = {
       className: language ? `language-${language}` : undefined,
-      style: {
-        ...style['code[class*="language-"]'],
-        ...style[`code[class*="language-${language}"]`]
-      }
+      style: useInlineStyles
+        ? {
+            ...style['code[class*="language-"]'],
+            ...style[`code[class*="language-${language}"]`]
+          }
+        : {}
     },
-    useInlineStyles = true,
     showLineNumbers = false,
     showInlineLineNumbers = true,
     startingLineNumber = 1,
